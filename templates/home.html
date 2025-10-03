@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>All Posts</h1>
+<div class="posts">
+    {% for post in posts %}
+        <div class="post">
+            <img src="{{  post.image.url }}" alt="{{ post.caption }}">
+            <p>{{ post.caption }}</p>
+            <p>Posted by: {{ post.user.username }}</p>
+            <a href="{ % static url 'post_detail' post.id %}">View Details</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
